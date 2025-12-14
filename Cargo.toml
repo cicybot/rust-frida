@@ -1,0 +1,21 @@
+[workspace]
+resolver = "2"
+members = [
+    "frida-gum-sys",
+    "frida-gum",
+    "frida-sys",
+    "frida",
+    "apps/*",
+]
+# We miss our linux_no_std examples from the default members since `cargo check`
+# and `cargo test` both attempt to link the `std` library into it in error.
+default-members = ["frida-gum-sys", "frida-gum", "frida-sys", "frida"]
+
+[workspace.package]
+version = "0.16.7"
+authors = [
+]
+edition = "2021"
+license = "wxWindows"
+repository = ""
+description = "Rust bindings for Frida"

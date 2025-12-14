@@ -1,0 +1,95 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>自定义鼠标光标</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            min-height: 100vh;
+            display: flex;
+            justify-content: center;
+            align-items: center;
+            font-family: Arial, sans-serif;
+            background: linear-gradient(135deg, #667eea 0%, #764ba2 100%);
+            cursor: none;
+        }
+
+        .container {
+            text-align: center;
+            padding: 40px;
+            background: white;
+            border-radius: 20px;
+            box-shadow: 0 20px 60px rgba(0, 0, 0, 0.3);
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        p {
+            color: #666;
+            font-size: 18px;
+            line-height: 1.6;
+        }
+
+        .hover-area {
+            margin-top: 30px;
+            padding: 30px;
+            background: #f0f0f0;
+            border-radius: 10px;
+            transition: all 0.3s ease;
+        }
+
+        .hover-area:hover {
+            background: #e0e0e0;
+            transform: scale(1.05);
+        }
+      
+        #custom-cursor {
+            position: fixed;
+            pointer-events: none;
+            z-index: 9999;
+            width: 32px;
+            height: 32px;
+            transform: translate(-50%, -50%);
+        }
+        
+    </style>
+</head>
+<body>
+    <img id="custom-cursor" src="data:image/png;base64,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" alt="cursor">
+    <div class="container">
+        <h1>自定义鼠标光标示例</h1>
+        <p>移动鼠标查看自定义光标效果</p>
+        <div class="hover-area" onclick="alert('点击了区域');">
+            <p>悬浮在这个区域上试试</p>
+        </div>
+        
+    </div>
+
+    <script>
+        const cursor = document.getElementById('custom-cursor');
+
+        document.addEventListener('mousemove', (e) => {
+            cursor.style.left = e.clientX + 'px';
+            cursor.style.top = e.clientY + 'px';
+        });
+
+        document.addEventListener('mouseenter', () => {
+            cursor.style.display = 'block';
+        });
+
+        document.addEventListener('mouseleave', () => {
+            cursor.style.display = 'none';
+        });
+    </script>
+</body>
+</html>
